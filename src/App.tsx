@@ -105,6 +105,9 @@ setPage('Overview')
         {page === 'Alert management' && <AlertsPage alerts={alerts} onStatus={changeStatus}/>}
       </div>
       <footer className="footer"><span>OUTBREAKX · PROTOTYPE</span><span>Not for diagnosis, treatment, or real-world outbreak confirmation.</span></footer>
+      <footer className="app-footer">
+        Made with 💌 by Ujjwal
+      </footer>
     </main>
     {toast && <div className="toast"><CheckCircle2 size={18}/>{toast}</div>}
   </div>
