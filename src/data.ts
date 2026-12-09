@@ -48,6 +48,9 @@ export async function loadReports(): Promise<Report[]> {
     console.error('Failed to load reports:', error)
     throw error
   }
+  console.log("REPORTS FETCHED:", data.length)
+console.log("LATEST REPORT:", data[0])
+console.log("ALL REPORT IDS:", data.map(r => r.id))
 
   return data.map((r: any) => ({
     id: r.id,
