@@ -42,6 +42,7 @@ export async function loadReports(): Promise<Report[]> {
         name
       )
     `)
+    .order('created_at',{ascending:false})
 
   if (error) {
     console.error('Failed to load reports:', error)
