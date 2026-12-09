@@ -30,36 +30,52 @@ AREAS.forEach((area, areaIndex) => {
   }
 })
 export async function loadReports(): Promise<Report[]> {
-  const { data, error } = await supabase
-    .from('reports')
-    .select(`
-      id,
-      symptoms,
-      age_group,
-      onset_date,
-      created_at,
-      locations (
-        name
-      )
-    `)
-    .order('created_at',{ascending:false})
+  const pageSize = 500
+  let allReports: Report[] = []
+  let from = 0
 
-  if (error) {
-    console.error('Failed to load reports:', error)
-    throw error
+  while (true) {
+    const { data, error } = await supabase
+      .from('reports')
+      .select(`
+        id,
+        symptoms,
+        age_group,
+        onset_date,
+        created_at,
+        locations (
+          name
+        )
+      `)
+      .order('created_at', { ascending: false })
+      .range(from, from + pageSize - 1)
+
+    if (error) {
+      console.error('Failed to load reports:', error)
+      throw error
+    }
+
+    const batch: Report[] = data.map((r: any) => ({
+      id: r.id,
+      area: Array.isArray(r.locations)
+        ? r.locations[0]?.name ?? 'Unknown'
+        : r.locations?.name ?? 'Unknown',
+      symptoms: r.symptoms,
+      ageGroup: r.age_group,
+      onsetDate: r.onset_date,
+      createdAt: r.created_at
+    }))
+
+    allReports = [...allReports, ...batch]
+
+    if (data.length < pageSize) break
+
+    from += pageSize
   }
-  console.log("REPORTS FETCHED:", data.length)
-console.log("LATEST REPORT:", data[0])
-console.log("ALL REPORT IDS:", data.map(r => r.id))
 
-  return data.map((r: any) => ({
-    id: r.id,
-    area: r.locations.name,
-    symptoms: r.symptoms,
-    ageGroup: r.age_group,
-    onsetDate: r.onset_date,
-    createdAt: r.created_at
-  }))
+  console.log('TOTAL REPORTS LOADED:', allReports.length)
+
+  return allReports
 }
 
 
