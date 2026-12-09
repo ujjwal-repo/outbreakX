@@ -11,3 +11,386 @@
   font-size: 13px;
   letter-spacing: 0.5px;
 }
+/* =========================================
+   OUTBREAKX — PUBLIC HEALTH CONTROL ROOM
+   Visual redesign layer
+========================================= */
+
+:root {
+  --ox-ink: #172b3a;
+  --ox-muted: #647582;
+  --ox-border: #dce4e7;
+  --ox-paper: #f3f6f5;
+  --ox-white: #ffffff;
+  --ox-teal: #187f70;
+  --ox-teal-light: #e8f3f0;
+  --ox-orange: #b66c36;
+  --ox-red: #b74742;
+}
+
+/* Overall application */
+
+body {
+  background: var(--ox-paper);
+  color: var(--ox-ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.main {
+  background: var(--ox-paper);
+}
+
+.content {
+  max-width: 1320px;
+}
+
+/* Sidebar */
+
+.sidebar {
+  background: #122735;
+  border-right: 1px solid #29404d;
+  padding-top: 27px;
+}
+
+.brand {
+  padding-bottom: 30px;
+}
+
+.brand-mark {
+  background: #1c454c;
+  border: 1px solid #32635f;
+  border-radius: 8px;
+}
+
+.nav-label {
+  color: #91a4ad;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.nav-item {
+  border-radius: 5px;
+  padding: 12px;
+  font-size: 12px;
+  transition: background .15s ease;
+}
+
+.nav-item.active {
+  background: #20434b;
+  color: #83d6c5;
+  border-left: 3px solid #56b9a5;
+  padding-left: 9px;
+}
+
+.nav-item:hover {
+  background: #1b3745;
+}
+
+.privacy-card {
+  background: #1a3542;
+  border: 1px solid #34505b;
+  border-radius: 6px;
+}
+
+/* Top navigation */
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--ox-border);
+  height: 62px;
+}
+
+.crumb {
+  font-size: 11px;
+  letter-spacing: .1px;
+}
+
+.synthetic-pill {
+  background: #edf4f1;
+  color: #287664;
+  border: 1px solid #d5e6df;
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+
+/* Page headings */
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--ox-teal);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.page-heading h1 {
+  color: #172b3a;
+  font-size: clamp(25px, 3vw, 32px);
+  letter-spacing: -1.2px;
+}
+
+.page-heading p {
+  color: #71818b;
+  font-size: 12px;
+}
+
+/* Buttons */
+
+.primary-btn {
+  background: #176f65;
+  border-radius: 5px;
+  box-shadow: none;
+  padding: 11px 17px;
+}
+
+.primary-btn:hover {
+  background: #12594f;
+}
+
+/* Panels and statistics */
+
+.stat-card,
+.panel {
+  border: 1px solid var(--ox-border);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.stat-card {
+  padding: 17px 18px;
+  border-top: 3px solid #d7e3df;
+}
+
+.stat-card > strong {
+  color: #183344;
+  font-size: 27px;
+  letter-spacing: -.8px;
+}
+
+.stat-card > small {
+  color: #788991;
+  font-size: 10px;
+}
+
+.stat-top {
+  color: #687984;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.stat-icon {
+  border-radius: 5px;
+}
+
+.stat-icon.green {
+  background: #e7f2ed;
+  color: #247a66;
+}
+
+.stat-icon.orange {
+  background: #f8efe6;
+  color: #ad713d;
+}
+
+.stat-icon.blue {
+  background: #eaf0f4;
+  color: #557b91;
+}
+
+.stat-icon.purple {
+  background: #efedf4;
+  color: #786b98;
+}
+
+/* Dashboard panels */
+
+.dashboard-grid {
+  gap: 16px;
+}
+
+.panel {
+  padding: 19px;
+}
+
+.panel-head h3 {
+  color: #1b3443;
+  font-size: 13px;
+  letter-spacing: -.2px;
+}
+
+.panel-head p {
+  color: #83919a;
+  font-size: 10px;
+}
+
+.tag {
+  background: #edf4f1;
+  color: #287664;
+  border-radius: 3px;
+}
+
+/* Charts */
+
+.chart-wrap {
+  margin-top: 20px;
+}
+
+.mini-track {
+  height: 5px;
+  background: #edf1ef;
+}
+
+.mini-track i {
+  background: #278a76;
+}
+
+/* Alerts */
+
+.alert-row {
+  border-bottom: 1px solid #e9eeed;
+  padding: 14px 0;
+}
+
+.alert-symbol {
+  border-radius: 5px;
+}
+
+.status {
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: .1px;
+}
+
+/* Forms */
+
+.report-form,
+.form-aside {
+  border-radius: 6px;
+}
+
+.report-form input[type=date],
+.report-form select,
+.select,
+.action-select {
+  border-color: #d8e1e3;
+  border-radius: 5px;
+}
+
+.symptom-option {
+  border-radius: 5px;
+}
+
+.symptom-option.chosen {
+  background: #edf6f2;
+  border-color: #70ad9b;
+}
+
+/* Surveillance map */
+
+.area-tile {
+  border-radius: 5px;
+  transition: border-color .15s ease;
+}
+
+.area-tile:hover,
+.area-tile.selected {
+  outline: none;
+  border: 2px solid #258a76;
+}
+
+.area-tile strong {
+  color: #183c43;
+}
+
+.area-name {
+  color: #1b3443;
+}
+
+.detail-number {
+  color: #187f70;
+}
+
+/* AI insights */
+
+.insight-banner {
+  background: #193a43;
+  border-radius: 6px;
+}
+
+.insight-item {
+  border-color: #e5ebea;
+}
+
+.insight-expanded div {
+  border-radius: 4px;
+}
+
+/* Alerts table */
+
+.alert-table {
+  border-radius: 6px;
+}
+
+.table-head {
+  background: #edf2f1;
+  color: #637680;
+}
+
+.table-row {
+  border-color: #e8eeec;
+}
+
+.table-row:hover {
+  background: #f8faf9;
+}
+
+/* Notices and information */
+
+.notice {
+  background: #edf5f2;
+  border: 1px solid #d9e8e1;
+  border-radius: 5px;
+}
+
+.warning-box {
+  border-radius: 5px;
+}
+
+/* Footer */
+
+.footer {
+  border-color: var(--ox-border);
+  color: #89969b;
+}
+
+.app-footer {
+  color: #87959b;
+  font-size: 11px;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 760px) {
+  .sidebar {
+    background: #122735;
+  }
+
+  .topbar {
+    height: 58px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .content {
+    padding: 23px 15px;
+  }
+}

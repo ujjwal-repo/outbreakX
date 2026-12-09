@@ -80,6 +80,8 @@ export default function App() {
   // 3. Update the existing dashboard state
   const refreshedReports = await loadReports()
 setReports(refreshedReports)
+console.log("UPDATED REPORT COUNT:", refreshedReports.length)
+console.log("LATEST REPORT:", refreshedReports[0])
 
 showToast('Your report was saved successfully.')
 setPage('Overview')
